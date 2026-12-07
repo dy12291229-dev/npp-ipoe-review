@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPP × IPOE 考前複習室</title>
+<style>
+:root{--bg:#eef3f9;--panel:#fff;--ink:#17283e;--muted:#718096;--line:#dce5f0;--navy:#142f50;--blue:#2868a8;--teal:#16877b;--gold:#e5a83b;--red:#c44b55;--shadow:0 14px 36px rgba(24,48,78,.09)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 4%,#dceaf8 0,transparent 25%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{background:linear-gradient(115deg,#102743 0%,#1d4974 65%,#276a8c 100%);color:#fff;padding:26px max(22px,calc((100% - 1120px)/2)) 30px;position:relative;overflow:hidden}
+header:after{content:"⚓";position:absolute;right:max(30px,calc((100% - 1080px)/2));top:-35px;font-size:170px;opacity:.07;transform:rotate(-18deg)}
+.eyebrow{font-size:12px;letter-spacing:.16em;opacity:.78;font-weight:800}h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}header p{margin:4px 0 0;color:#dbeafe}
+main{max-width:1120px;margin:22px auto;padding:0 18px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:13px 17px;display:flex;align-items:center;gap:12px}.stat strong{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}.stat-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#eaf2fb;font-size:22px;flex:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,button,select,input{font:inherit}
+button,.tab{border:0;border-radius:11px;padding:10px 15px;cursor:pointer;font-weight:700;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px)}.tab{background:#e2eaf3;color:#3e536d}.tab.active{background:var(--navy);color:white;box-shadow:0 5px 14px #142f5030}
+.panel{padding:20px;margin-bottom:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;color:var(--ink)}
+input{flex:1;min-width:220px}.primary{background:linear-gradient(110deg,#2463a0,#327eb1);color:#fff;box-shadow:0 5px 13px #2868a833}.secondary{background:#eaf1f9;color:var(--navy)}.success{background:#e4f4ef;color:#147568}.danger{background:#fae9ea;color:#a53640}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 12px}.section-title h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{padding:16px;border:1px solid var(--line);border-radius:13px;background:white}.item h3{font-size:16px;margin:0 0 7px}.item p{margin:0;color:#42536b}.tag{display:inline-block;background:#edf3fa;color:#315b83;border-radius:99px;padding:3px 9px;font-size:12px;margin-bottom:8px}
+.quiz-hero{border-radius:19px;padding:22px;background:linear-gradient(115deg,#153456,#23618b);color:#fff;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;box-shadow:0 15px 30px #163b6024;margin-bottom:15px}.quiz-hero h2{margin:0;font-size:24px}.quiz-hero p{margin:5px 0 0;color:#d7e8f8}.hero-symbol{font-size:66px;line-height:1;opacity:.92;padding:8px 18px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.mode-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer}.mode-card .mi{font-size:24px;display:block;margin-bottom:4px}.mode-card b{display:block;color:var(--navy)}.mode-card small{color:var(--muted)}.mode-card.selected{border:2px solid var(--blue);background:#f2f7fd;padding:13px}
+.topic-visual{display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#f1f6fc,#fbfdff);border:1px solid #e0e9f3;border-radius:14px;padding:13px 16px;margin-bottom:12px}.topic-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#e2edf8;font-size:30px;flex:none}.topic-visual strong{display:block;color:#1b3c60}.topic-visual span{font-size:13px;color:var(--muted)}
+.flash{min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;border:1px solid #dce7f4;border-radius:16px;background:linear-gradient(145deg,#f8fbff,#edf4fc);cursor:pointer}
+.flash .prompt{font-size:23px;font-weight:750;max-width:720px}.flash .answer{margin-top:16px;font-size:17px;max-width:760px;color:#36506f}.flash .hint{font-size:12px;color:var(--muted);margin-top:18px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.quiz-question{font-size:22px;font-weight:800;margin:14px 0 20px;line-height:1.5}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{width:100%;min-height:76px;text-align:left;background:#f5f8fc;color:#25364e;border:1px solid var(--line);border-radius:13px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start;line-height:1.5}.choice:before{content:"";width:24px;height:24px;border:1.5px solid #a9bbcf;border-radius:8px;flex:none;background:#fff}.choice:hover{background:#eaf2fb;border-color:#9bb8d5}.choice.correct{background:#e4f4ed;border:1px solid #8bcab1}.choice.correct:before{content:"✓";display:grid;place-items:center;background:#16876d;color:white;border-color:#16876d}.choice.wrong{background:#fae9ea;border:1px solid #e3a2a7}.choice.wrong:before{content:"×";display:grid;place-items:center;background:#c44b55;color:white;border-color:#c44b55}
+.feedback{padding:13px 15px;border-radius:11px;margin-top:14px;background:#f1f5f9}.progress{height:9px;background:#e8edf4;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--teal);width:0;transition:width .25s}
+.quiz-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.quiz-number{font-size:13px;color:var(--muted);font-weight:700}.timer-pill{background:#fff0e8;color:#a94d2d;border-radius:99px;padding:6px 12px;font-weight:800}
+.hidden{display:none!important}.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}.stat:last-child{grid-column:span 2}.panel{padding:15px}.flash .prompt{font-size:20px}.choices{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr}.quiz-hero{grid-template-columns:1fr}.hero-symbol{display:none}.quiz-question{font-size:19px}}
+</style></head>
+<body>
+<header><div class="eyebrow">EXAM REVIEW • NAVAL PLANNING</div><h1>NPP × IPOE 考前複習室</h1><p>把重點整理成可搜尋、可翻卡、可測驗的個人複習工具</p></header>
+<main>
+<div class="stats">
+ <div class="stat"><div class="stat-icon">📚</div><div><strong id="total">35</strong><span>重點題目總數</span></div></div>
+ <div class="stat"><div class="stat-icon">🎯</div><div><strong id="known">0</strong><span>已標記熟悉</span></div></div>
+ <div class="stat"><div class="stat-icon">📈</div><div><strong id="rate">0%</strong><span>熟悉度進度</span></div></div>
+</div>
+<div class="panel">
+ <div class="toolbar">
+  <input id="search" placeholder="搜尋關鍵字，例如：AO、COG、CCIR、風險管理…" aria-label="搜尋重點">
+  <select id="category"><option value="全部">全部範圍</option><option value="IPOE">IPOE</option><option value="NPP">NPP</option></select>
+  <button class="secondary" id="clearSearch">清除</button>
+ </div>
+ <div class="progress" style="margin-top:14px"><div id="progressBar"></div></div>
+ <div class="muted" style="margin-top:6px">熟悉進度會保存在此瀏覽器；清除瀏覽器資料可能會重設。</div>
+</div>
+<div class="tabs">
+ <button class="tab active" data-view="quiz">✦ 測驗中心</button>
+ <button class="tab" data-view="wrong">⚑ 錯題加強</button>
+ <button class="tab" data-view="cards">▣ 翻卡複習</button>
+ <button class="tab" data-view="notes">☷ 重點總覽</button>
+</div>
+<section id="notes" class="view hidden">
+ <div class="section-title"><h2>考前重點總覽</h2><span class="muted" id="countLabel"></span></div>
+ <div id="notesList" class="list"></div>
+</section>
+<section id="cards" class="view hidden">
+ <div class="section-title"><h2>翻卡複習</h2><span class="muted" id="cardCount"></span></div>
+ <div class="toolbar" style="margin-bottom:12px"><select id="cardCategory"><option value="全部">全部範圍</option><option value="IPOE">IPOE</option><option value="NPP">NPP</option></select><button class="secondary" id="shuffleCards">重新排序</button></div>
+ <div class="flash" id="flashcard" role="button" tabindex="0" aria-label="點擊翻面"><div class="tag" id="flashTag">IPOE</div><div class="prompt" id="flashQ"></div><div class="answer hidden" id="flashA"></div><div class="hint" id="flashHint">點擊卡片或按 Enter 翻面</div></div>
+ <div class="actions"><button class="secondary" id="prevCard">上一題</button><button class="primary" id="flipCard">翻面看答案</button><button class="secondary" id="nextCard">下一題</button></div>
+ <div class="actions"><button class="success" id="markKnown">✓ 我已熟悉</button><button class="danger" id="markUnknown">× 還不熟悉</button></div>
+</section>
+<section id="quiz" class="view">
+ <div class="quiz-hero"><div><div class="eyebrow">PRACTICE • TEST • REVIEW</div><h2>今天要挑戰幾題？</h2><p>用測驗找出盲點，答完立即檢討，逐步累積熟悉度。</p></div><div class="hero-symbol">⚓</div></div>
+ <div class="mode-grid">
+  <button class="mode-card" data-length="10"><span class="mi">⚡</span><b>快速練習</b><small>10 題・熟悉觀念</small></button>
+  <button class="mode-card selected" data-length="20"><span class="mi">🎯</span><b>標準測驗</b><small>20 題・15 分鐘</small></button>
+  <button class="mode-card" data-length="35"><span class="mi">🏅</span><b>完整挑戰</b><small>35 題・全範圍</small></button>
+ </div>
+ <div class="toolbar"><select id="quizCategory"><option value="全部">📚 全部範圍（IPOE＋NPP）</option><option value="IPOE">🧭 IPOE 情報準備</option><option value="NPP">⚓ NPP 計畫程序</option></select><select id="quizLength" class="hidden"><option value="20" selected>20 題</option><option value="10">10 題</option><option value="35">全部題目</option></select><button class="primary" id="startQuiz">開始模擬考　→</button></div>
+ <div class="muted" style="margin-top:9px">作答方式：選擇最符合題意的答案；提交後可查看正解與解析。測驗紀錄會更新錯題與熟悉度。</div>
+ <div id="quizArea" class="panel hidden" style="margin-top:14px"><div class="quiz-topline"><div class="quiz-number" id="quizProgress">第 1 / 20 題</div><strong class="timer-pill" id="timer">15:00</strong></div><div class="progress" style="margin:12px 0 16px"><div id="quizProgressBar"></div></div><div class="topic-visual"><div class="topic-icon" id="quizIcon">🧭</div><div><strong id="quizTopic">IPOE 情報準備</strong><span id="quizMeta">依題目內容作答</span></div></div><div class="quiz-question" id="quizQ"></div><div class="choices" id="choices"></div><div class="feedback hidden" id="feedback"></div><div class="actions"><button class="primary hidden" id="nextQuestion">下一題</button><button class="danger" id="finishQuiz">提前交卷</button></div></div>
+ <div id="quizResult" class="panel hidden" style="margin-top:14px"></div>
+</section>
+<section id="wrong" class="view hidden">
+ <div class="section-title"><h2>錯題／未熟悉</h2><span class="muted">集中加強記憶</span></div>
+ <div id="wrongList" class="list"></div>
+</section>
+<footer>內容依據使用者提供之《NPP IPOE考前重點整理》製作｜離線單機版</footer>
+</main>
+<script>
+const DATA = {"IPOE": [{"q": "IPOE 主要目的與適用範圍", "a": "連續性情報分析、提供指參決策、艦（戰、大）隊情報人員、指參緊密結合。", "tag": "目的與適用範圍"}, {"q": "IPOE 四大程序與核心問題", "a": "界定戰場（在哪） → 分析地區（有何影響） → 評估威脅（有何威脅） → 確認敵行動（如何行動）。", "tag": "四大程序"}, {"q": "作戰地區 AO 與利害地區 AOI", "a": "AO：上級／指揮官律定轄區；AOI：關切與監控延伸區域；範圍關係為 AOI > AO。", "tag": "AO／AOI"}, {"q": "情報資料庫不足之處置：PRs vs. CRs", "a": "PRs（情報請求）：情報人員提報補足；CRs（情蒐需求）：指揮官給予指導。", "tag": "PRs／CRs"}, {"q": "作戰環境特性分析六大領域", "a": "陸上、海上（含水下）、空中、電磁、太空、氣象水文。", "tag": "六大領域"}, {"q": "敵軍可能作戰模式 DRAW-D", "a": "D：Defense 防守；R：Reinforce 增援；A：Attack 攻擊；W：Withdraw 撤退；D：Delay 遲滯。", "tag": "DRAW-D"}, {"q": "高價值目標 HVT 與高報酬目標 HPT", "a": "HVT：敵成功達成任務所需；HPT：我打擊可獲最高效益。", "tag": "HVT／HPT"}, {"q": "指定偵查區 NAI 的定義與功用", "a": "特定情報地理區域；監視徵候、驗證／否定敵行動（ECOA）、作為下達決心依據。", "tag": "NAI"}, {"q": "IPOE 與一般情報作業之差異", "a": "一般作業：平時廣泛蒐集、建立資料庫；IPOE：任務導向定向彙整、動態回饋。", "tag": "作業差異"}, {"q": "擬定假定事項 Assumptions 原則與條件", "a": "可能成事實、計畫所必需、以「敵將／將不」表述、參三需列備用行動方案。", "tag": "假定事項"}, {"q": "作戰地區分析之時間因素五大項目", "a": "準備時間、作戰期程、機動時間、兵力集中時間、後續兵力增援時間。", "tag": "時間因素"}, {"q": "作戰重心 COG 分析三大步驟", "a": "分析關鍵因素 → 區分優勢與劣勢力量 → 找出核心打擊兵力（重心）。", "tag": "COG"}, {"q": "敵行動方案 ECOA 五大檢驗原則", "a": "適切性、可行性、可承受性、獨特性、符合敵準則戰法。", "tag": "ECOA檢驗"}, {"q": "作戰變數 PMESII-PT vs. 海軍任務變數", "a": "PMESII-PT：戰略層級長期 8 項環境變數；任務變數：戰術層級直接影響作戰要素。", "tag": "作戰變數"}, {"q": "確認敵行動方案之七大核心產出", "a": "ECOA 圖解、權重比值表、徵候圖／矩陣（NAI）、時間事件矩陣、狀況圖、HVT 清單、PIR／CR 表。", "tag": "七大產出"}, {"q": "CC、CR、CV 與決勝點 DP 之鏈結邏輯", "a": "關鍵能力（CC） → 關鍵條件（CR） → 關鍵要害（CV） → 決勝點（DP）；掌握保護我方／打擊敵方 CV 之時空。", "tag": "CC／CR／CV／DP"}], "NPP": [{"q": "NPP 指參作業程序七大步驟", "a": "1. 受領任務 → 2. 任務分析 → 3. COA 研擬 → 4. COA 分析（兵推） → 5. COA 比較決定 → 6. 計畫 → 7. 轉移。", "tag": "七大步驟"}, {"q": "作戰藝術四大分析要素", "a": "目標（Ends）、手段（Ways）、資源（Means）、風險（Risks）。", "tag": "作戰藝術"}, {"q": "指揮官初步作戰構想四要素", "a": "作戰途徑、作戰進程劃分、任務劃分、指揮官初步意圖。", "tag": "初步作戰構想"}, {"q": "指定行動、推斷行動與關鍵行動", "a": "指定行動：上級明確交付；推斷行動：自行衍生必要；關鍵行動：達成目標至為關鍵。", "tag": "行動類型"}, {"q": "指揮官初步意圖四個組成", "a": "目的（Purpose）、方法（Method）、最終狀態（End State）、風險（Risk）。", "tag": "初步意圖"}, {"q": "海軍作戰計畫五段式本文", "a": "1. 狀況、2. 任務、3. 執行、4. 行政與支援、5. 指揮與通網電。", "tag": "五段式本文"}, {"q": "指揮官關鍵情資需求 CCIR 結構", "a": "CCIR（不超過 5 條） = 優先情報需求（PIR，敵情） + 友軍部隊情資需求（FFIR，友軍）。", "tag": "CCIR"}, {"q": "兵棋推演敵我對抗三大循環", "a": "行動（Action） → 反應（Reaction） → 反制（Counteraction）。", "tag": "兵棋推演"}, {"q": "作戰計畫五大參謀附件計畫", "a": "附件一人事、附件二情報、附件三後勤、附件四通網電、附件五政戰。", "tag": "五大附件"}, {"q": "轉移 Transition 目的與運作方式", "a": "目的：強化熟練協調、轉為作戰命令；方式包含作戰會議、計畫演練／航前會。", "tag": "轉移"}, {"q": "行動方案 COA 自我檢視五大特性", "a": "適應性、可行性、可承受性、獨特性、完整性。", "tag": "COA特性"}, {"q": "評估要項 Evaluation Criteria 四大面向", "a": "指揮官優先考量、戰爭原則、作戰因素（力空時）、作戰性能（七大功能）。", "tag": "評估要項"}, {"q": "部隊／支隊作戰計畫與發布機制", "a": "條列式作戰計畫（部隊）、表格式行動準據（支隊）、OPGENs（類型指導）、OPTASKs（具體處置）。", "tag": "發布機制"}, {"q": "戰鬥節奏作戰執行評估三大問題", "a": "What happened（狀況） → Why（原因分析） → Now what（建議與下達決心）。", "tag": "執行評估"}, {"q": "決心點 DP 與決心支援矩陣表", "a": "決心點：關鍵下達決心時機；決心支援矩陣：結合 NAI／CCIR 提供客觀條件。", "tag": "DP／決心支援矩陣"}, {"q": "風險管理五大步驟", "a": "1. 辨識威脅 → 2. 評估風險 → 3. 發展管控與決心 → 4. 實施管控 → 5. 監督評估。", "tag": "風險管理"}, {"q": "作戰設計 Operational Design 四大步驟", "a": "瞭解戰略指導 → 掌握作戰環境 → 定義問題性質 → 發展作戰途徑。", "tag": "作戰設計"}, {"q": "作戰計畫第一段「狀況」六大標題與要領", "a": "AO／AOI、關鍵因素、敵軍、我軍、配屬派遣、假定事項；純客觀記述。", "tag": "狀況段"}, {"q": "作戰線 LOO 與決勝點 DP 軸線鏈結", "a": "起點經多個 DP 至目標；指揮官依時間軸檢視多兵種協調與火力飽和。", "tag": "LOO／DP"}, {"q": "轉移階段「作戰會議」六大標準程序", "a": "1. 意圖任務重述 → 2. IPOE 更新 → 3. 我軍 COA 與矩陣 → 4. 各參意見 → 5. 評估要項 → 6. 指揮官裁定。", "tag": "作戰會議"}]};
+const all = Object.entries(DATA).flatMap(([cat,items])=>items.map((x,i)=>({...x,cat,id:cat+"-"+i})));
+const $ = id=>document.getElementById(id);
+let known = new Set(JSON.parse(localStorage.getItem("npp_ipoe_known")||"[]"));
+let wrong = new Set(JSON.parse(localStorage.getItem("npp_ipoe_wrong")||"[]"));
+let cardPool=[],cardIndex=0,flipped=false,quiz=[],qi=0,score=0,answered=false,quizAnswers=[],timerId=null,timeLeft=900,quizFinished=false;
+function save(){localStorage.setItem("npp_ipoe_known",JSON.stringify([...known]));localStorage.setItem("npp_ipoe_wrong",JSON.stringify([...wrong]));updateStats()}
+function updateStats(){ $("known").textContent=known.size;$("rate").textContent=Math.round(known.size/all.length*100)+"%";$("progressBar").style.width=(known.size/all.length*100)+"%"; }
+function filtered(){let c=$("category").value,s=$("search").value.trim().toLowerCase();return all.filter(x=>(c==="全部"||x.cat===c)&&(!s||(x.q+" "+x.a+" "+x.tag+" "+x.cat).toLowerCase().includes(s)))}
+function renderNotes(){let arr=filtered();$("countLabel").textContent=`顯示 ${arr.length} / ${all.length} 項`; $("notesList").innerHTML=arr.length?arr.map(x=>`<article class="item"><span class="tag">${x.cat}｜${x.tag}</span><h3>${x.q}</h3><p>${x.a}</p><div class="actions" style="justify-content:flex-start"><button class="${known.has(x.id)?"success":"secondary"}" onclick="toggleKnown('${x.id}')">${known.has(x.id)?"✓ 已熟悉":"標記熟悉"}</button><button class="${wrong.has(x.id)?"danger":"secondary"}" onclick="toggleWrong('${x.id}')">${wrong.has(x.id)?"已列入加強":"列入加強"}</button></div></article>`).join(""):`<div class="empty">找不到符合的重點，請換個關鍵字。</div>`}
+function toggleKnown(id){known.has(id)?known.delete(id):known.add(id);save();renderNotes();renderWrong()}
+function toggleWrong(id){wrong.has(id)?wrong.delete(id):wrong.add(id);save();renderNotes();renderWrong()}
+function renderWrong(){let arr=all.filter(x=>wrong.has(x.id)||!known.has(x.id));$("wrongList").innerHTML=arr.length?arr.map(x=>`<article class="item"><span class="tag">${x.cat}｜${x.tag}</span><h3>${x.q}</h3><p>${x.a}</p><div class="actions" style="justify-content:flex-start"><button class="success" onclick="known.add('${x.id}');wrong.delete('${x.id}');save();renderWrong()">✓ 已熟悉</button></div></article>`).join(""):`<div class="empty">太好了！目前沒有未熟悉項目。</div>`}
+function setView(v){document.querySelectorAll(".view").forEach(e=>e.classList.add("hidden"));$(v).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="wrong")renderWrong()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("search").oninput=renderNotes;$("category").onchange=renderNotes;$("clearSearch").onclick=()=>{$("search").value="";$("category").value="全部";renderNotes()};
+function buildCards(){let c=$("cardCategory").value;cardPool=all.filter(x=>c==="全部"||x.cat===c);cardIndex=0;showCard()}
+function showCard(){if(!cardPool.length)return;let x=cardPool[cardIndex];flipped=false;$("flashTag").textContent=x.cat+"｜"+x.tag;$("flashQ").textContent=x.q;$("flashA").textContent=x.a;$("flashA").classList.add("hidden");$("flashQ").classList.remove("hidden");$("flashHint").textContent="點擊卡片或按 Enter 翻面";$("cardCount").textContent=`第 ${cardIndex+1} / ${cardPool.length} 題`}
+function flip(){if(!cardPool.length)return;flipped=!flipped;$("flashA").classList.toggle("hidden",!flipped);$("flashQ").classList.toggle("hidden",flipped);$("flashHint").textContent=flipped?"再點一次可回到題目":"點擊卡片或按 Enter 翻面"}
+$("flashcard").onclick=flip;$("flashcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};$("flipCard").onclick=flip;
+$("prevCard").onclick=()=>{cardIndex=(cardIndex-1+cardPool.length)%cardPool.length;showCard()};$("nextCard").onclick=()=>{cardIndex=(cardIndex+1)%cardPool.length;showCard()};
+$("cardCategory").onchange=buildCards;$("shuffleCards").onclick=()=>{cardPool.sort(()=>Math.random()-.5);cardIndex=0;showCard()};
+function markCard(isKnown){let x=cardPool[cardIndex];if(isKnown){known.add(x.id);wrong.delete(x.id)}else{known.delete(x.id);wrong.add(x.id)}save();renderNotes();renderWrong();cardIndex=(cardIndex+1)%cardPool.length;showCard()}
+$("markKnown").onclick=()=>markCard(true);$("markUnknown").onclick=()=>markCard(false);
+function updateTimer(){$("timer").textContent=String(Math.floor(timeLeft/60)).padStart(2,"0")+":"+String(timeLeft%60).padStart(2,"0");if(timeLeft<=60)$("timer").style.color="var(--red)";else $("timer").style.color="var(--navy)"}
+function startQuiz(){clearInterval(timerId);let c=$("quizCategory").value,n=+$("quizLength").value;quiz=all.filter(x=>c==="全部"||x.cat===c).sort(()=>Math.random()-.5).slice(0,n);qi=0;score=0;quizAnswers=[];quizFinished=false;timeLeft=n===10?600:900;updateTimer();$("quizResult").classList.add("hidden");$("quizArea").classList.remove("hidden");showQuestion();timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0)finishQuiz(true)},1000)}
+function showQuestion(){if(quizFinished)return;answered=false;let x=quiz[qi];$("quizProgress").textContent=`第 ${qi+1} / ${quiz.length} 題`;$("quizProgressBar").style.width=((qi)/quiz.length*100)+"%";$("quizMeta").textContent=x.tag;$("quizTopic").textContent=x.cat==="IPOE"?"IPOE｜情報準備教範":"NPP｜計畫程序教範";$("quizIcon").textContent=x.cat==="IPOE"?"🧭":"⚓";$("quizQ").textContent=x.q;$("feedback").classList.add("hidden");$("nextQuestion").classList.add("hidden");
+let distract=all.filter(y=>y.id!==x.id&&y.cat===x.cat).sort(()=>Math.random()-.5).slice(0,3);let opts=[x,...distract].sort(()=>Math.random()-.5);$("choices").innerHTML=opts.map((o,i)=>`<button class="choice" data-id="${o.id}">${["A","B","C","D"][i]}. ${o.a}</button>`).join("");document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(b,x))}
+function choose(btn,x){if(answered||quizFinished)return;answered=true;let ok=btn.dataset.id===x.id;quizAnswers[qi]={item:x,selected:btn.dataset.id,correct:ok};if(ok){score++;known.add(x.id);wrong.delete(x.id);$("feedback").innerHTML="<b>答對！</b> 答案正確。"}else{wrong.add(x.id);known.delete(x.id);$("feedback").innerHTML=`<b>答錯。</b> 正確答案：${x.a}`}$("feedback").classList.remove("hidden");document.querySelectorAll(".choice").forEach(b=>{b.disabled=true;if(b.dataset.id===x.id)b.classList.add("correct");else if(b===btn)b.classList.add("wrong")});$("nextQuestion").classList.remove("hidden");save()}
+function finishQuiz(timeUp=false){if(quizFinished)return;quizFinished=true;clearInterval(timerId);$("quizArea").classList.add("hidden");$("quizResult").classList.remove("hidden");let pct=Math.round(score/quiz.length*100),missed=quizAnswers.filter(a=>a&&!a.correct);let unanswered=quiz.filter((x,i)=>!quizAnswers[i]);unanswered.forEach(x=>{wrong.add(x.id);known.delete(x.id)});save();let elapsed=900-timeLeft;let review=quizAnswers.map((a,i)=>{let x=quiz[i];if(!a)return `<article class="item"><span class="tag">${x.cat}｜未作答</span><h3>${x.q}</h3><p><b>正確答案：</b>${x.a}</p></article>`;return `<article class="item"><span class="tag">${a.correct?"答對":"答錯"}｜${x.cat}</span><h3>${x.q}</h3><p><b>正確答案：</b>${x.a}</p></article>`}).join("");$("quizResult").innerHTML=`<h2>${timeUp?"時間到，測驗結束":"模擬考完成"}</h2><p style="font-size:30px;font-weight:800;color:var(--navy)">${score} / ${quiz.length} 題（${pct}%）</p><p>作答時間：${Math.floor(elapsed/60)} 分 ${elapsed%60} 秒｜答錯 ${missed.length} 題｜未作答 ${unanswered.length} 題</p><p>${pct>=80?"表現不錯，繼續保持！":"建議針對以下答錯及未作答題目加強複習。"}</p><h3>答案檢討</h3><div class="list">${review}</div><div class="actions"><button class="primary" onclick="startQuiz()">再考一次</button></div>`;renderWrong()}
+document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mode-card").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("quizLength").value=b.dataset.length});
+$("startQuiz").onclick=startQuiz;$("finishQuiz").onclick=()=>finishQuiz(false);$("nextQuestion").onclick=()=>{qi++;if(qi<quiz.length)showQuestion();else finishQuiz(false)}
+$("total").textContent=all.length;updateStats();renderNotes();renderWrong();buildCards();$("quizProgressBar").style.width="0%";
+</script></body></html>
